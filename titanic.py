@@ -1,25 +1,31 @@
 """
 Hello from LivePreso :) This is the file you should be editing. Good luck!
 """
-
+import pandas as pd
 path = "./titanic.csv"
 
 
 def number_of_passengers():
-    return 900
+    df = pd.read_csv(path)
+    return len(df)
 
 
 def total_fare_paid():
-    return 30000
-
+    df = pd.read_csv(path)
+    return df['Fare'].sum()
 
 def median_fare():
-    return 15
+    df = pd.read_csv(path)
+    return df['Fare'].median()
 
 
 def cherbourg_survival_rate():
-    return 0.5
+    df = pd.read_csv(path)
+    cherbourg = df[df['Embarked'] == 'C']
+    return cherbourg['Survived'].mean()
 
 
 def passenger_class_by_survival():
-    return [2, 3, 1]
+    df = pd.read_csv(path)
+    survival_by_class = df.groupby('Pclass')['Survived'].mean().sort_values(ascending=False)
+    return list(survival_by_class.index)
